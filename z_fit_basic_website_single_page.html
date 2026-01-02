@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z-FIT — Total Fitness & Nutrition Program</title>
+  <meta name="description" content="Z-FIT — Total Fitness & Nutrition Program. Built. Not bought." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1730;
+      --text:#e7ecff;
+      --muted:#b9c2e6;
+      --gold:#d4af37;
+      --line:rgba(231,236,255,.12);
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 70% -10%, rgba(212,175,55,.18), transparent 60%),
+        radial-gradient(900px 500px at 10% 10%, rgba(99,102,241,.20), transparent 55%),
+        linear-gradient(180deg, var(--bg), #070a14 70%);
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* Layout */
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:50;background:rgba(7,10,20,.75);backdrop-filter: blur(10px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{
+      width:38px;height:38px;border-radius:12px;
+      background: linear-gradient(135deg, rgba(212,175,55,.95), rgba(212,175,55,.35));
+      box-shadow: 0 10px 30px rgba(212,175,55,.18);
+      display:grid;place-items:center;font-weight:800;color:#0b1020;
+    }
+    .brand h1{font-size:14px;margin:0;letter-spacing:.14em;text-transform:uppercase}
+    .brand small{display:block;color:var(--muted);letter-spacing:.08em;margin-top:2px}
+    .links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .links a{color:var(--muted);font-size:13px;padding:8px 10px;border-radius:999px}
+    .links a:hover{background:rgba(231,236,255,.06);color:var(--text)}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border:1px solid rgba(212,175,55,.35);
+      background: linear-gradient(180deg, rgba(212,175,55,.22), rgba(212,175,55,.08));
+      color:var(--text);
+      padding:10px 14px;border-radius:999px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+      font-weight:600;font-size:13px;
+    }
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Hero */
+    .hero{padding:56px 0 34px}
+    .heroGrid{display:grid;grid-template-columns: 1.25fr .85fr;gap:22px;align-items:stretch}
+    .heroCard{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15,23,48,.78), rgba(15,23,48,.46));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .heroCard::before{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.20) 55%, rgba(0,0,0,.62)),
+        url("assets/hero.jpg");
+      background-size:cover;
+      background-position:center;
+      filter:saturate(1.05) contrast(1.05);
+      opacity:.9;
+    }
+    .heroInner{position:relative;padding:36px}
+    .kicker{color:var(--gold);letter-spacing:.26em;text-transform:uppercase;font-size:12px;font-weight:700}
+    .hero h2{margin:12px 0 10px;font-size:44px;line-height:1.05}
+    .hero p{margin:0;color:rgba(231,236,255,.88);font-size:16px;line-height:1.6;max-width:58ch}
+    .heroActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .ghost{
+      border:1px solid rgba(231,236,255,.22);
+      background: rgba(7,10,20,.30);
+      color:var(--text);
+      padding:10px 14px;border-radius:999px;font-weight:600;font-size:13px
+    }
+    .ghost:hover{background:rgba(231,236,255,.06)}
+
+    .stats{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15,23,48,.85), rgba(15,23,48,.50));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      display:grid;gap:14px;align-content:start
+    }
+    .stat{
+      border:1px solid rgba(231,236,255,.10);
+      border-radius: 16px;
+      padding:14px 14px;
+      background: rgba(7,10,20,.25);
+    }
+    .stat b{display:block;font-size:18px;color:var(--gold)}
+    .stat span{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.4}
+
+    /* Sections */
+    section{padding:34px 0}
+    .sectionTitle{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:14px}
+    .sectionTitle h3{margin:0;font-size:22px;letter-spacing:.02em}
+    .sectionTitle p{margin:0;color:var(--muted);max-width:62ch;line-height:1.5}
+
+    .grid{display:grid;gap:14px}
+    .grid-3{grid-template-columns: repeat(3, 1fr)}
+    .grid-2{grid-template-columns: repeat(2, 1fr)}
+
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15,23,48,.78), rgba(15,23,48,.46));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+
+    .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.10);padding:6px 10px;border-radius:999px;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    ul.clean{margin:12px 0 0;padding-left:18px;color:rgba(231,236,255,.90);line-height:1.7}
+    ul.clean li{margin:6px 0}
+
+    .price{margin-top:12px;border-top:1px solid rgba(231,236,255,.12);padding-top:12px}
+    .price .big{font-size:28px;font-weight:800;color:var(--text)}
+    .price small{color:var(--muted)}
+
+    .divider{border-top:1px solid var(--line);margin:10px 0 0}
+
+    /* Contact */
+    form{display:grid;gap:10px;margin-top:12px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(231,236,255,.16);
+      background: rgba(7,10,20,.35);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:110px;resize:vertical}
+
+    footer{padding:22px 0 34px;color:rgba(231,236,255,.70)}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .heroGrid{grid-template-columns:1fr;}
+      .hero h2{font-size:38px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+    }
+    @media (max-width: 420px){
+      .heroInner{padding:26px}
+      .hero h2{font-size:34px}
+      .links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Z-FIT home">
+        <div class="logo">Z</div>
+        <div>
+          <h1>Z-FIT</h1>
+          <small>Total Fitness & Nutrition</small>
+        </div>
+      </a>
+
+      <nav class="links" aria-label="Primary">
+        <a href="#programs">Programs</a>
+        <a href="#what">What you get</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn" href="#contact">Start your transformation →</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="heroGrid">
+        <div class="heroCard">
+          <div class="heroInner">
+            <div class="kicker">Built. Not bought.</div>
+            <h2>Total Fitness & Nutrition Program</h2>
+            <p>
+              A high-accountability coaching experience with customized training + nutrition.
+              We focus on discipline, consistency, and real results.
+            </p>
+            <div class="heroActions">
+              <a class="btn" href="#programs">View programs</a>
+              <a class="ghost" href="#what">See what’s included</a>
+            </div>
+            <div style="margin-top:16px;color:rgba(231,236,255,.65);font-size:12px;line-height:1.5">
+              <b style="color:var(--gold)">Tip:</b> To use your flyer photo as the hero background,
+              add an image at <code style="color:rgba(231,236,255,.85)">assets/hero.jpg</code>.
+            </div>
+          </div>
+        </div>
+
+        <aside class="stats">
+          <div class="stat">
+            <b>2× / week</b>
+            <span>Zoom accountability & check-ins</span>
+          </div>
+          <div class="stat">
+            <b>1× / week</b>
+            <span>1-on-1 workout session</span>
+          </div>
+          <div class="stat">
+            <b>Fully custom</b>
+            <span>Workout + diet plan based on your goals</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="programs">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h3>Program options</h3>
+          <p>Choose the timeline that matches your goals. Limited spots available.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="pill">3-Month Program</span>
+            <div class="price">
+              <div class="big">$200 <small>/ month</small></div>
+              <div style="margin-top:6px;color:var(--muted)">or <b style="color:var(--text)">$1,000</b> paid in full</div>
+            </div>
+            <div class="divider"></div>
+            <ul class="clean">
+              <li>Structured transformation plan</li>
+              <li>Weekly coaching + check-ins</li>
+              <li>Perfect for momentum and accountability</li>
+
+    <section id="what">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h3>What you get</h3>
+          <p>Everything is designed around your objectives, lifestyle, and schedule.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="pill">Accountability</span>
+            <ul class="clean">
+              <li>2× weekly Zoom check-ins</li>
+              <li>Progress tracking</li>
+              <li>Goal adjustments as needed</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Training</span>
+            <ul class="clean">
+              <li>1× weekly 1-on-1 workout</li>
+              <li>Personalized plan & progression</li>
+              <li>Form cues + performance focus</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Nutrition</span>
+            <ul class="clean">
+              <li>Custom diet plan for your goal</li>
+              <li>Simple meal structure</li>
+              <li>Consistency over perfection</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h3>Contact</h3>
+          <p>
+            Drop your info and we’ll follow up. (Replace the placeholders below with your real contact details.)
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div style="display:grid;gap:10px">
+              <div><span class="pill">Reach out</span></div>
+              <div style="color:var(--muted);line-height:1.7">
+                <b style="color:var(--text)">Email:</b> yourname@zfit.com<br>
+                <b style="color:var(--text)">Phone:</b> (202) 555-0123<br>
+                <b style="color:var(--text)">Instagram:</b> @zfit
+              </div>
+              <div style="color:rgba(231,236,255,.70);font-size:12px;line-height:1.6">
+                Serious clients only • Limited spots available
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pill">Request a spot</span>
+            <form onsubmit="event.preventDefault(); alert('Thanks! This demo form does not send yet.');">
+              <input type="text" name="name" placeholder="Full name" required />
+              <input type="email" name="email" placeholder="Email" required />
+              <textarea name="message" placeholder="Your goal (fat loss, muscle gain, performance, etc.)" required></textarea>
+              <button class="btn" type="submit">Send request →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© <span id="y"></span> Z-FIT • Discipline • Consistency • Results</div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <a class="ghost" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
